@@ -56,6 +56,95 @@ By using these patterns, developers can create systems that are easier to extend
 modify, and maintain, ensuring that object creation is centralized and managed 
 in a consistent manner.
 
+## Discussion of Creational Patterns
+
+All four described patterns deal with object creation, but each one answers a
+different question:
+
+| Pattern              | Question it answers                          |
+|----------------------|----------------------------------------------|
+| Singleton            | **How many** instances are created?          |
+| Builder              | **How** is a complex object put together?    |
+| Factory Method       | **Which** concrete class is instantiated?    |
+| Dependency Injection | **Who** creates and connects the objects?    |
+
+### Singleton
+
+* **Focus**: Controls the **number of instances**. There is exactly one
+    object, and it is reachable through a global access point.
+
+* **Use Cases**:
+    - A single hardware resource, e.g. a display, a UART, or a sensor
+        bus (see [display](singleton/display/)).
+    - Shared services such as a logger (see [logger](singleton/logger/)).
+    - Central configuration data.
+
+* **Watch out**: A Singleton is global state. Classes that call
+    `getInstance()` directly are tightly coupled to the concrete class and
+    are hard to test.
+
+### Builder
+
+* **Focus**: Controls the **construction process**. A complex object is
+    created **step by step**, and the same steps can produce different
+    representations.
+
+* **Use Cases**:
+    - Objects with many optional parameters, where constructors with long
+        parameter lists become unreadable
+        (see [url-builder](builder/url-builder/)).
+    - The same data has to be produced in different formats, e.g. JSON
+        or XML (see [list-builder](builder/list-builder/)).
+    - Objects that must be complete and valid before they are used.
+
+### Factory Method
+
+* **Focus**: Controls the **type** of the created object. A base class
+    defines the creation method, and subclasses decide which concrete
+    class is instantiated.
+
+* **Use Cases**:
+    - A class cannot know in advance which concrete class it must create
+        (see [file-service](factory-method/file-service/)).
+    - A framework should be extended by subclasses without changing the
+        existing code (Open/Closed Principle).
+    - Creating objects based on configuration or runtime conditions
+        (see [list-serializer](factory-method/list-serializer/)).
+
+### Dependency Injection
+
+* **Focus**: Controls the **wiring** of objects. A class does not create
+    its dependencies; they are created outside (by an assembler) and
+    passed in, typically through the constructor.
+
+* **Use Cases**:
+    - Replacing a hardware driver by a mock object in unit tests
+        (see [mcu-lcd](dependency-injection/mcu-lcd/)).
+    - Switching implementations without changing the client code,
+        e.g. different display types for the same microcontroller logic.
+    - Reducing coupling between the layers of an architecture.
+
+### Differences
+
+* **Class level vs. system level**: Singleton, Builder, and Factory Method
+    are implemented **inside a class hierarchy**. Dependency Injection is a
+    decision about the **structure of the whole system**: which part of
+    the program creates the objects and connects them.
+
+* **Number of objects**: Singleton restricts the number of instances to
+    one. Builder, Factory Method, and Dependency Injection do not limit the
+    number of objects.
+
+* **Knowledge of the concrete class**: With Builder and Singleton the
+    client usually knows the concrete class. With Factory Method and
+    Dependency Injection the client only works with an **abstraction**
+    (interface or base class).
+
+* **Testability**: Dependency Injection makes testing easy because test
+    doubles can be injected. A Singleton makes testing harder because the
+    global instance cannot be replaced easily.
+
+
 ## References
 * [Introduction to Creational Design Patterns](https://www.baeldung.com/creational-design-patterns)
 
