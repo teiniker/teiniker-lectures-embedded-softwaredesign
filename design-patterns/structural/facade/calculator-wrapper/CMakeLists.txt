@@ -1,6 +1,9 @@
 cmake_minimum_required(VERSION 3.25)
 
-project(wrapper-facade LANGUAGES CXX)
+project(wrapper-facade LANGUAGES C CXX)
+
+set(CMAKE_C_STANDARD 11)
+set(CMAKE_C_STANDARD_REQUIRED True)
 
 set(CMAKE_CXX_STANDARD 17)
 set(CMAKE_CXX_STANDARD_REQUIRED True)

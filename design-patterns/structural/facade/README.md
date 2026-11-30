@@ -65,7 +65,7 @@
 
 ## Examples and Exercises
 
-* Example: [wrapper-facade](wrapper-facade/)
+* Example: [calculator-wrapper](calculator-wrapper/)
 
 * Example: [calculator-service](calculator-service)
 

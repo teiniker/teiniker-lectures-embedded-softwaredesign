@@ -11,20 +11,20 @@ Evaluator::Evaluator(const std::vector<double>& data)
 
 double Evaluator::min(void)
 {
-	return eval_min(_data);
+	return eval_min(_data.data(), _data.size());
 }
 
 double Evaluator::max(void)
 {
-	return eval_max(_data);
+	return eval_max(_data.data(), _data.size());
 }
 
 double Evaluator::mean(void)
 {
-	return eval_mean(_data);
+	return eval_mean(_data.data(), _data.size());
 }
 
 double Evaluator::sum(void)
 {
-	return eval_sum(_data);
+	return eval_sum(_data.data(), _data.size());
 }
