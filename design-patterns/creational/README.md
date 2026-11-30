@@ -56,6 +56,7 @@ By using these patterns, developers can create systems that are easier to extend
 modify, and maintain, ensuring that object creation is centralized and managed 
 in a consistent manner.
 
+
 ## Discussion of Creational Patterns
 
 All four described patterns deal with object creation, but each one answers a
@@ -153,4 +154,4 @@ different question:
 
 * Joshua Kerievsky. **Refactoring to Patterns**. Addison-Wesley, 2005
 
-*Egon Teiniker, 2024-2025, GPL v3.0*
+*Egon Teiniker, 2024-2026, GPL v3.0*
