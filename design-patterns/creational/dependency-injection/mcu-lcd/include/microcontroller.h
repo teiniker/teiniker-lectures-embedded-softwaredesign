@@ -1,17 +1,21 @@
 #pragma once
 
+#include <memory>
 #include <display.h>
 
 class Microcontroller
 {
 private:
-    Display& _display;     // Injected dependency (abstraction)
+    std::shared_ptr<Display> _display;  // Injected dependency (abstraction)
 
 public:
     // Constructor Injection: the Display is created outside
-    explicit Microcontroller(Display& display) : _display{display} {}
+    explicit Microcontroller(std::shared_ptr<Display> display)
+        : _display{std::move(display)}
+    {
+    }
 
-    // Default destructor (the Microcontroller does not own the Display)
+    // Default destructor (the Display is shared with the caller)
     ~Microcontroller() = default;
 
     // Methods

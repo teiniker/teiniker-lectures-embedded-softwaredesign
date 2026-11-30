@@ -9,8 +9,8 @@ classDiagram
     direction LR
 
     class Microcontroller {
-        -display:Display&
-        +Microcontroller(display:Display&)$
+        -display:shared_ptr~Display~
+        +Microcontroller(display:shared_ptr~Display~)$
         +setup() void
         +loop() void
     }
@@ -34,7 +34,15 @@ classDiagram
         +print(c_ptr:const char*) void
     }
 
-    Microcontroller --> Display : uses
+    class Test {
+        <<Assembler>>
+        +SetupTest() void
+        +LoopTest() void
+    }
+
+    Test ..> LCD : creates
+    Test ..> Microcontroller : creates and injects LCD
+    Microcontroller --> "1" Display : display
     LCD ..|> Display : implements
 ```
 
@@ -48,7 +56,7 @@ The roles of the Dependency Injection pattern are:
     to the `Microcontroller`.
 
 ```c++
-LCD lcd(8, 2);
+auto lcd = std::make_shared<LCD>(8, 2);
 Microcontroller mcu(lcd);   // Dependency Injection
 mcu.setup();
 mcu.loop();

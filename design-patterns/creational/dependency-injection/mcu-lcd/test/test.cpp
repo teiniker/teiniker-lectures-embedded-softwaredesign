@@ -1,4 +1,5 @@
 #include <gtest/gtest.h>
+#include <memory>
 #include <lcd.h>
 #include <microcontroller.h>
 
@@ -25,20 +26,20 @@ TEST(LCDTestGroup, PolymorphismTest)
 TEST(MicrocontrollerTestGroup, SetupTest)
 {
     // Setup
-    LCD lcd(8, 2);
+    auto lcd = std::make_shared<LCD>(8, 2);
     Microcontroller mcu(lcd);   // Dependency Injection
     
     // Exercise
     mcu.setup();
 
     // Verify
-    EXPECT_STREQ("Enter setup()", lcd.buffer());
+    EXPECT_STREQ("Enter setup()", lcd->buffer());
 }
 
 TEST(MicrocontrollerTestGroup, LoopTest)
 {
     // Setup
-    LCD lcd(8, 2);
+    auto lcd = std::make_shared<LCD>(16, 2);
     Microcontroller mcu(lcd);   // Dependency Injection
     mcu.setup();
 
@@ -46,5 +47,5 @@ TEST(MicrocontrollerTestGroup, LoopTest)
     mcu.loop();
 
     // Verify
-    EXPECT_STREQ("Enter loop()", lcd.buffer());
+    EXPECT_STREQ("Enter setup()Enter loop()", lcd->buffer());
 }
