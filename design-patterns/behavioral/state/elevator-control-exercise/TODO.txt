@@ -1,6 +1,8 @@
 Exercise: State - Elevator Control
 -------------------------------------------------------------------------------
 
+AI mode: design-focus
+
 Given the State Machine and Class Diagram of an elevator control.
 
 A) Controller (controller.cpp)

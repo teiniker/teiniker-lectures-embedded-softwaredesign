@@ -1,6 +1,8 @@
 Exercise: Builder - ListBuilder
 -------------------------------------------------------------------------------
 
+AI mode: design-focus
+
 Given a "ListBuilder" interface, which declares an "item()" method that can be
 used to add items to a list.
 

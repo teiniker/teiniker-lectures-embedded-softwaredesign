@@ -1,6 +1,8 @@
 Exercise: Singleton - Display
 -------------------------------------------------------------------------------
 
+AI mode: design-focus
+
 Implement a Display class as a Singleton (there is only one display in the system). 
 
 A) Singleton

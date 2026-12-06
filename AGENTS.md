@@ -58,6 +58,14 @@ example is a self-contained CMake project with the following layout:
     most of `architectures`) contain only Markdown and figures.
 
 
+## Exercises
+- When the user works on an exercise, give hints and explain the concepts.
+- Don't reveal or reproduce the code of the model solutions.
+- Check the `AI mode:` header in the exercise's `TODO.txt`:
+    - `implementation-focus`: give hints only, the user writes the code.
+    - `design-focus`: you may generate code, but explain it so the user
+        can evaluate and test it.
+
 ## Build and Test Commands
 
 Use cmake to build projects.

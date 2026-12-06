@@ -1,6 +1,8 @@
 Exercise: Validation Proxy - FileService   
 -------------------------------------------------------------------------------
 
+AI mode: design-focus
+
 Given a "FileService" interface, and its implementation "FileServiceImpl".
 
 Add a validation proxy to make sure that only "*.data" files are loaded. 

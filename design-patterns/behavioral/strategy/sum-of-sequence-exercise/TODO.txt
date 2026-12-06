@@ -1,6 +1,8 @@
 Exercise: Strategy - Sum of Sequence
 -------------------------------------------------------------------------------
 
+AI mode: design-focus
+
 Given a "SumOfSequence" interface, which declares an abstract method called 
 "calculateSum(const int n)".
 

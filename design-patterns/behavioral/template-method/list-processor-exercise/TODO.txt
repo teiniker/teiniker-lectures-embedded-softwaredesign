@@ -1,6 +1,8 @@
 Exercise: Template Method - ListProcessor
 -------------------------------------------------------------------------------
 
+AI mode: design-focus
+
 Given a "ListProcessor" declaration (list_processor.h).
 
 A) Template Method (list_processor.cpp)

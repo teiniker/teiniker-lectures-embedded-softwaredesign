@@ -1,6 +1,8 @@
 Exercise: Composite - Packaging
 --------------------------------------------------------------------------------
 
+AI mode: design-focus
+
 Given the "Node" class, implement the "Article" and "Box" classes which build 
 the leaf and composite nodes of the tree structure.
 

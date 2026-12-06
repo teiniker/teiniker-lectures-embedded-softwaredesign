@@ -1,6 +1,8 @@
 Exercise: Filename Decorator - FileService   
 -------------------------------------------------------------------------------
 
+AI mode: design-focus
+
 Given a "FileService" interface, and its implementation "FileServiceImpl".
 
 Add a decorator class (compine abstract and concrete Decorator in one class) 

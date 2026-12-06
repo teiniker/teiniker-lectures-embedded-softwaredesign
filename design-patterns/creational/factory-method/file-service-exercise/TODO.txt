@@ -1,6 +1,8 @@
 Exercise: FactoryMethod - FileService
 -------------------------------------------------------------------------------
 
+AI mode: design-focus
+
 Given a "FileService" interface, and its implementation "FileServiceImpl".
 
 Implement a Factory Method which creates an instance of "FileServiceImpl". 
